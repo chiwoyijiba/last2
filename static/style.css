@@ -1,0 +1,534 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #7f8c8d;
+    font-weight: 300;
+}
+
+/* 卡片样式 */
+.card {
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 40px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.card-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.card-body {
+    padding: 40px;
+}
+
+.card-footer {
+    padding: 20px 40px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #eaeaea;
+}
+
+/* 表单样式 */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    background-color: white;
+    transition: border-color 0.3s;
+}
+
+.form-group select:focus {
+    border-color: #4b6cb7;
+    outline: none;
+}
+
+/* 按钮样式 */
+.btn-primary, .btn-secondary, .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #3a5999 0%, #0f1f3d 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #27ae60;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #4b6cb7;
+    border: 2px solid #4b6cb7;
+}
+
+.btn-outline:hover {
+    background-color: #4b6cb7;
+    color: white;
+}
+
+/* 八字显示样式 */
+.bazi-result, .bazi-info {
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 30px;
+    border-left: 5px solid #4b6cb7;
+}
+
+.bazi-result h3, .bazi-info h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bazi-display {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.bazi-display.small {
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+.pillar {
+    text-align: center;
+    flex: 1;
+    padding: 15px;
+}
+
+.pillar .label {
+    display: block;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+}
+
+.pillar .value {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #2c3e50;
+    font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.bazi-summary {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.bazi-summary p {
+    font-size: 1.2rem;
+}
+
+.bazi-summary span {
+    font-weight: bold;
+    color: #4b6cb7;
+    font-family: 'KaiTi', 'STKaiti', serif;
+}
+
+.next-step {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* 预测类型选择 */
+.prediction-types {
+    margin-top: 40px;
+}
+
+.prediction-types h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instruction {
+    color: #7f8c8d;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.type-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.type-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.type-card:hover {
+    border-color: #4b6cb7;
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.type-icon {
+    font-size: 3rem;
+    color: #4b6cb7;
+    margin-bottom: 20px;
+}
+
+.type-card h4 {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.type-card p {
+    color: #7f8c8d;
+    margin-bottom: 25px;
+    min-height: 60px;
+}
+
+.type-select-btn {
+    background-color: #4b6cb7;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto;
+}
+
+.type-select-btn:hover {
+    background-color: #3a5999;
+}
+
+/* 预测结果页面 */
+.prediction-header {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.user-info, .prediction-period {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.user-info h3, .prediction-period h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.prediction-period .period {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #4b6cb7;
+    margin: 10px 0;
+}
+
+.prediction-result {
+    background-color: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.prediction-result h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ai-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.prediction-content {
+    margin-top: 30px;
+}
+
+.highlight {
+    font-size: 1.2rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-left: 15px;
+    border-left: 4px solid #4b6cb7;
+    line-height: 1.8;
+}
+
+.prediction-item {
+    display: flex;
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.prediction-item:hover {
+    transform: translateX(5px);
+}
+
+.item-number {
+    background-color: #4b6cb7;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.item-content {
+    flex: 1;
+    line-height: 1.7;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* 加载动画 */
+.loading {
+    text-align: center;
+    padding: 50px;
+}
+
+.spinner {
+    margin-bottom: 20px;
+    color: #4b6cb7;
+}
+
+.hint {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-top: 10px;
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none !important;
+}
+
+/* 链接样式 */
+.back-link {
+    color: #4b6cb7;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: #3a5999;
+}
+
+/* 免责声明 */
+.disclaimer {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    color: #856404;
+}
+
+.disclaimer p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    border-top: 1px solid #eaeaea;
+    margin-top: 40px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .card-body, .card-header {
+        padding: 20px;
+    }
+    
+    .bazi-display {
+        flex-wrap: wrap;
+    }
+    
+    .pillar {
+        flex: 0 0 50%;
+        margin-bottom: 15px;
+    }
+    
+    .pillar .value {
+        font-size: 1.8rem;
+    }
+    
+    .type-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .prediction-header {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons a, .action-buttons button {
+        width: 100%;
+    }
+}

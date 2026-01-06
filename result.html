@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智卜文韵 - AI预测结果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> 智卜文韵</h1>
+            <p class="subtitle">AI+传统易学文化数字化体验平台</p>
+        </header>
+        
+        <main>
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-pie"></i> AI预测结果</h2>
+                    <p>基于您的生辰八字，AI大模型生成的未来十年发展趋势</p>
+                </div>
+                
+                <div class="card-body">
+                    <!-- 用户信息和预测类型 -->
+                    <div class="prediction-header">
+                        <div class="user-info">
+                            <h3><i class="fas fa-user"></i> 预测信息</h3>
+                            <p>出生日期：<strong>{{ birth_date }}</strong></p>
+                            <p>八字命盘：<strong>{{ bazi_data.bazi }}</strong></p>
+                            <p>预测类型：
+                                <strong>
+                                    {% if prediction_type == 'love' %}
+                                        爱情运势
+                                    {% elif prediction_type == 'career' %}
+                                        事业运势
+                                    {% else %}
+                                        贵人运势
+                                    {% endif %}
+                                </strong>
+                            </p>
+                        </div>
+                        
+                        <div class="prediction-period">
+                            <h3><i class="fas fa-clock"></i> 预测时段</h3>
+                            <p class="period">2024 - 2033年</p>
+                            <p>未来十年发展趋势与关键机遇</p>
+                        </div>
+                    </div>
+                    
+                    <!-- AI预测结果 -->
+                    <div class="prediction-result">
+                        <h3><i class="fas fa-robot"></i> AI大模型分析结果</h3>
+                        <div class="ai-badge">
+                            <i class="fas fa-microchip"></i> AI智能生成
+                        </div>
+                        
+                        <div class="prediction-content">
+                            {% for item in prediction_result %}
+                                {% if loop.index <= 2 %}
+                                    <p class="highlight">{{ item }}</p>
+                                {% else %}
+                                    <div class="prediction-item">
+                                        <div class="item-number">{{ loop.index - 2 }}</div>
+                                        <div class="item-content">{{ item }}</div>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <!-- 操作按钮 -->
+                    <div class="action-buttons">
+                        <a href="/select" class="btn-secondary">
+                            <i class="fas fa-undo"></i> 查看其他运势
+                        </a>
+                        <a href="/" class="btn-primary">
+                            <i class="fas fa-home"></i> 重新开始
+                        </a>
+                        <button id="share-btn" class="btn-outline">
+                            <i class="fas fa-share-alt"></i> 分享结果
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="disclaimer">
+                        <p><i class="fas fa-exclamation-circle"></i> 免责声明：本平台提供的预测结果基于AI算法生成，仅供娱乐参考，不构成专业建议。人生发展取决于多种因素，请理性看待。</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>智卜文韵 &copy; 2023 | AI+传统易学文化数字化体验平台</p>
+        </footer>
+    </div>
+    
+    <script>
+        // 分享功能
+        document.getElementById('share-btn').addEventListener('click', function() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '智卜文韵 - AI易学预测',
+                    text: '我在智卜文韵平台获得了AI生成的运势预测，快来试试吧！',
+                    url: window.location.href
+                })
+                .catch(error => console.log('分享失败:', error));
+            } else {
+                // 复制链接到剪贴板
+                const tempInput = document.createElement('input');
+                tempInput.value = window.location.href;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                
+                alert('链接已复制到剪贴板，可以分享给朋友了！');
+            }
+        });
+        
+        // 添加打印功能
+        window.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                alert('如需打印，请使用浏览器的打印功能，或右键点击选择"打印"');
+            }
+        });
+    </script>
+</body>
+</html>

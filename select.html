@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智卜文韵 - 选择预测类型</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> 智卜文韵</h1>
+            <p class="subtitle">AI+传统易学文化数字化体验平台</p>
+        </header>
+        
+        <main>
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-line"></i> 选择预测类型</h2>
+                    <p>AI将根据您的八字分析未来十年发展趋势</p>
+                </div>
+                
+                <div class="card-body">
+                    <!-- 显示八字信息 -->
+                    <div class="bazi-info">
+                        <h3><i class="fas fa-user-circle"></i> 您的命理信息</h3>
+                        <div class="bazi-display small">
+                            <div class="pillar">
+                                <span class="label">年柱</span>
+                                <span class="value">{{ bazi_data.year }}</span>
+                            </div>
+                            <div class="pillar">
+                                <span class="label">月柱</span>
+                                <span class="value">{{ bazi_data.month }}</span>
+                            </div>
+                            <div class="pillar">
+                                <span class="label">日柱</span>
+                                <span class="value">{{ bazi_data.day }}</span>
+                            </div>
+                            <div class="pillar">
+                                <span class="label">时柱</span>
+                                <span class="value">{{ bazi_data.hour }}</span>
+                            </div>
+                        </div>
+                        <div class="bazi-summary">
+                            <p>八字：<span>{{ bazi_data.bazi }}</span></p>
+                            <p>生肖：<span>{{ bazi_data.shengxiao }}</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- 选择预测类型 -->
+                    <div class="prediction-types">
+                        <h3><i class="fas fa-magic"></i> 请选择预测类型</h3>
+                        <p class="instruction">AI大模型将基于您的生辰八字，生成未来10年的发展趋势与关键机遇</p>
+                        
+                        <div class="type-options">
+                            <div class="type-card" data-type="love">
+                                <div class="type-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <h4>爱情运势</h4>
+                                <p>分析未来十年感情发展、婚姻机遇与相处之道</p>
+                                <button class="type-select-btn" data-type="love">
+                                    <i class="fas fa-arrow-right"></i> 选择此项
+                                </button>
+                            </div>
+                            
+                            <div class="type-card" data-type="career">
+                                <div class="type-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <h4>事业运势</h4>
+                                <p>分析未来十年职业发展、财运机遇与事业转折点</p>
+                                <button class="type-select-btn" data-type="career">
+                                    <i class="fas fa-arrow-right"></i> 选择此项
+                                </button>
+                            </div>
+                            
+                            <div class="type-card" data-type="noble">
+                                <div class="type-icon">
+                                    <i class="fas fa-hands-helping"></i>
+                                </div>
+                                <h4>贵人运势</h4>
+                                <p>分析未来十年人际关系、贵人相助与社交网络发展</p>
+                                <button class="type-select-btn" data-type="noble">
+                                    <i class="fas fa-arrow-right"></i> 选择此项
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="loading" class="loading hidden">
+                        <div class="spinner">
+                            <i class="fas fa-spinner fa-spin fa-3x"></i>
+                        </div>
+                        <p>AI正在分析您的命理，生成个性化预测...</p>
+                        <p class="hint">这可能需要几秒钟时间</p>
+                    </div>
+                </div>
+                
+                <div class="card-footer">
+                    <a href="/" class="back-link">
+                        <i class="fas fa-arrow-left"></i> 返回重新计算八字
+                    </a>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>智卜文韵 &copy; 2023 | AI+传统易学文化数字化体验平台</p>
+        </footer>
+    </div>
+    
+    <script>
+        // 处理类型选择
+        document.querySelectorAll('.type-select-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const type = this.getAttribute('data-type');
+                getPrediction(type);
+            });
+        });
+        
+        // 点击整个卡片也可以触发选择
+        document.querySelectorAll('.type-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // 如果点击的是按钮本身，不重复触发
+                if (!e.target.closest('.type-select-btn')) {
+                    const type = this.getAttribute('data-type');
+                    getPrediction(type);
+                }
+            });
+        });
+        
+        async function getPrediction(type) {
+            // 显示加载状态
+            document.getElementById('loading').classList.remove('hidden');
+            
+            // 禁用所有选择按钮
+            document.querySelectorAll('.type-select-btn').forEach(btn => {
+                btn.disabled = true;
+            });
+            
+            try {
+                // 发送请求获取AI预测
+                const response = await fetch('/get_prediction', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ type: type })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // 跳转到结果页面
+                    window.location.href = '/result';
+                } else {
+                    alert(data.error || '获取预测失败，请重试');
+                    document.getElementById('loading').classList.add('hidden');
+                    document.querySelectorAll('.type-select-btn').forEach(btn => {
+                        btn.disabled = false;
+                    });
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('网络错误，请稍后重试');
+                document.getElementById('loading').classList.add('hidden');
+                document.querySelectorAll('.type-select-btn').forEach(btn => {
+                    btn.disabled = false;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
